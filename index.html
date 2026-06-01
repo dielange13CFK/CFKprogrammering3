@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFK Strength & Skill Cycle 2 — 6 Weken</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #090909;
+    --dark: #101010;
+    --card: #141414;
+    --border: #202020;
+    --white: #ede9e0;
+    --muted: #555;
+    --orange: #FF9800;
+    --orange-dim: #7a4800;
+    --red: #dc2626;
+    --red-dim: #7a1010;
+    --green: #4db877;
+    --yellow: #FFD600;
+    --teal: #2ab8a0;
+    --blue: #6478dc;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--black); color:var(--white); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; opacity:.5; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:0; }
+  .container { max-width:1120px; margin:0 auto; padding:0 24px 80px; position:relative; z-index:1; }
+
+  header { padding:56px 0 44px; border-bottom:1px solid var(--border); margin-bottom:44px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; }
+  .gym-name { font-family:'Bebas Neue',sans-serif; font-size:clamp(38px,6vw,70px); letter-spacing:.04em; line-height:.9; }
+  .gym-name .cfk { color:var(--orange); }
+  .gym-name .cycle { color:var(--orange); opacity:.6; }
+  .sub { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; margin-top:8px; }
+  .header-right { text-align:right; }
+  .badge-row { display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; margin-bottom:8px; }
+  .badge { display:inline-block; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.15em; padding:4px 10px; text-transform:uppercase; }
+  .badge.orange { background:var(--orange); color:#000; }
+  .badge.red { background:var(--red); color:#fff; }
+  .badge.green { background:var(--green); color:#000; }
+  .header-right p { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:.08em; }
+
+  .time-banner { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:36px; }
+  .tb-block { background:var(--card); padding:16px 20px; text-align:center; }
+  .tb-min { font-family:'Bebas Neue',sans-serif; font-size:36px; line-height:1; color:var(--orange); }
+  .tb-lbl { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.15em; color:var(--muted); text-transform:uppercase; margin-top:4px; }
+  .tb-desc { font-size:11px; color:#666; margin-top:4px; }
+
+  .philosophy { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--orange); padding:22px 26px; margin-bottom:44px; }
+  .philosophy h3 { font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:.1em; color:var(--orange); margin-bottom:8px; }
+  .philosophy p { font-size:13px; line-height:1.7; color:#888; max-width:760px; }
+
+  .day-legend { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:36px; }
+  .dl-item { display:flex; align-items:center; gap:7px; font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); background:var(--card); border:1px solid var(--border); padding:6px 12px; letter-spacing:.08em; }
+  .dl-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+  .week-pills { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:44px; }
+  .wpill { background:var(--card); border:1px solid var(--border); padding:12px 6px; text-align:center; cursor:pointer; transition:all .15s; }
+  .wpill:hover,.wpill.active { border-color:var(--orange); background:#1a0e00; }
+  .wpill .wn { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--orange); display:block; }
+  .wpill .wl { font-family:'DM Mono',monospace; font-size:8px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+  .wpill .wt { font-size:9px; color:var(--white); margin-top:4px; line-height:1.3; }
+  .wpill.deload .wn { color:var(--yellow); }
+  .wpill.deload:hover,.wpill.deload.active { border-color:var(--yellow); background:#1a1200; }
+  .wpill.test .wn { color:var(--green); }
+  .wpill.test:hover,.wpill.test.active { border-color:var(--green); background:#0a180a; }
+
+  .week-content { display:none; animation:fi .2s ease; }
+  .week-content.visible { display:block; }
+  @keyframes fi { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  .week-hdr { margin-bottom:28px; }
+  .week-hdr h2 { font-family:'Bebas Neue',sans-serif; font-size:44px; letter-spacing:.04em; line-height:1; color:var(--orange); }
+  .week-hdr .wfocus { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-top:4px; }
+
+  .days-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; margin-bottom:28px; }
+
+  .day-card { background:var(--card); border:1px solid var(--border); overflow:hidden; }
+  .day-card.gymnastics { border-color:#1a1e3a; background:#0a0c16; }
+  .day-card.gymnastics .day-hdr { background:#080a12; border-bottom-color:#1a1e3a; }
+  .day-card.hyrox { border-color:#1a2a0e; background:#0a0f06; }
+  .day-card.hyrox .day-hdr { background:#080c04; border-bottom-color:#1a2a0e; }
+  .day-card.saturday { border-color:#2a2a16; background:#111108; }
+  .day-card.saturday .day-hdr { background:#0c0c06; border-bottom-color:#2a2a16; }
+  .day-card.hero { border-color:#2a1010; background:#0f0808; }
+  .day-card.hero .day-hdr { background:#0c0606; border-bottom-color:#2a1010; }
+
+  .day-hdr { padding:11px 15px; background:var(--dark); border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .day-name { font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:.08em; }
+
+  .dtag { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; text-transform:uppercase; padding:2px 7px; border:1px solid; }
+  .dtag.strength { color:var(--orange); border-color:var(--orange-dim); }
+  .dtag.gymnastics { color:var(--blue); border-color:#2a3060; }
+  .dtag.hyrox { color:var(--green); border-color:#1a5030; }
+  .dtag.sat { color:#c8b84a; border-color:#6a6010; }
+  .dtag.hero { color:var(--red); border-color:var(--red-dim); }
+  .dtag.deload { color:var(--yellow); border-color:#6a5000; }
+  .dtag.test { color:var(--green); border-color:#2a6040; }
+
+  .day-body { padding:15px; }
+
+  .trow { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px; }
+  .tp { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.1em; padding:2px 7px; border:1px solid; text-transform:uppercase; }
+  .tp.wu { color:#4a8a4a; border-color:#2a5a2a; }
+  .tp.str { color:var(--orange); border-color:var(--orange-dim); }
+  .tp.gym { color:var(--blue); border-color:#2a3060; }
+  .tp.wd { color:#c8b84a; border-color:#7a5010; }
+  .tp.hx { color:var(--green); border-color:#1a5030; }
+  .tp.hero { color:var(--red); border-color:var(--red-dim); }
+
+  .wu-block { background:#0a140a; border:1px solid #182818; border-left:2px solid #2a5a2a; padding:9px 12px; margin-bottom:12px; }
+  .wu-lbl { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.18em; color:#4a8a4a; text-transform:uppercase; margin-bottom:4px; }
+  .wu-txt { font-family:'DM Mono',monospace; font-size:10px; color:#4a5a4a; line-height:1.6; }
+
+  .slbl { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.2em; text-transform:uppercase; margin-bottom:5px; margin-top:12px; }
+  .slbl:first-child { margin-top:0; }
+  .slbl.orange { color:var(--orange); }
+  .slbl.blue { color:var(--blue); }
+  .slbl.green { color:var(--green); }
+  .slbl.red { color:var(--red); }
+  .slbl.yellow { color:var(--yellow); }
+  .slbl.gold { color:#c8b84a; }
+
+  .lrow { display:flex; justify-content:space-between; align-items:baseline; padding:4px 0; border-bottom:1px solid #1a1a1a; gap:6px; }
+  .lrow:last-child { border-bottom:none; }
+  .lname { font-size:12px; color:var(--white); flex:1; line-height:1.3; }
+  .lscheme { font-family:'DM Mono',monospace; font-size:11px; color:var(--orange); white-space:nowrap; }
+
+  .gym-block { background:#0a0c18; border:1px solid #181e38; border-left:3px solid var(--blue); padding:10px 13px; margin-top:4px; }
+  .gb-name { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:.06em; color:var(--blue); margin-bottom:8px; }
+  .skill-row { display:flex; justify-content:space-between; align-items:baseline; padding:4px 0; border-bottom:1px solid #181830; gap:6px; }
+  .skill-row:last-child { border-bottom:none; }
+  .skill-name { font-size:12px; color:var(--white); flex:1; }
+  .skill-prog { font-family:'DM Mono',monospace; font-size:10px; color:var(--blue); white-space:nowrap; }
+
+  .wod-block { background:#0c0c08; border:1px solid #1e1e10; padding:11px 13px; margin-top:4px; }
+  .wod-cap { display:inline-block; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; background:#1a1600; color:#c8b84a; border:1px solid #4a3800; padding:2px 7px; margin-bottom:8px; text-transform:uppercase; }
+  .wod-name { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:.06em; color:#c8b84a; margin-bottom:6px; }
+  .wod-content { font-family:'DM Mono',monospace; font-size:11px; color:#888; line-height:1.8; }
+  .wod-note { font-size:10px; color:var(--muted); margin-top:7px; font-style:italic; border-top:1px solid #1e1e10; padding-top:5px; line-height:1.5; }
+
+  .hyrox-block { background:#060e06; border:1px solid #0e2010; padding:11px 13px; margin-top:4px; }
+  .hyrox-cap { display:inline-block; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; background:#061008; color:var(--green); border:1px solid #1a4a2a; padding:2px 7px; margin-bottom:8px; text-transform:uppercase; }
+  .hyrox-name { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:.06em; color:var(--green); margin-bottom:6px; }
+  .hyrox-amrap { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+  .amrap-block { background:#040c04; border:1px solid #0e1e0e; padding:8px 10px; }
+  .amrap-label { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.15em; color:#2a6a3a; text-transform:uppercase; margin-bottom:4px; }
+  .amrap-content { font-family:'DM Mono',monospace; font-size:10px; color:#5a8a6a; line-height:1.7; }
+  .hyrox-note { font-size:10px; color:var(--muted); margin-top:8px; font-style:italic; border-top:1px solid #0e2010; padding-top:6px; line-height:1.5; }
+
+  .hero-block { background:#0c0606; border:1px solid #2a1010; border-left:3px solid var(--red); padding:11px 13px; margin-top:4px; }
+  .hero-cap { display:inline-block; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; background:#140606; color:var(--red); border:1px solid var(--red-dim); padding:2px 7px; margin-bottom:8px; text-transform:uppercase; }
+  .hero-name { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:.06em; color:var(--red); margin-bottom:4px; }
+  .hero-content { font-family:'DM Mono',monospace; font-size:11px; color:#8a5a5a; line-height:1.8; }
+  .hero-note { font-size:10px; color:var(--muted); margin-top:7px; font-style:italic; border-top:1px solid #2a1010; padding-top:5px; line-height:1.5; }
+
+  .no-bb { display:inline-flex; align-items:center; gap:5px; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.12em; color:#c8b84a; border:1px solid #6a6010; padding:2px 8px; margin-bottom:9px; background:#16140a; text-transform:uppercase; }
+  .sat-block { background:#0e0e06; border:1px solid #2a2a14; padding:11px 13px; margin-top:4px; }
+  .sat-name { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:.06em; color:#c8b84a; margin-bottom:6px; }
+
+  .coach-note { background:#080f08; border:1px solid #163016; border-left:3px solid var(--green); padding:14px 18px; margin-top:20px; }
+  .cn-lbl { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.2em; color:var(--green); text-transform:uppercase; margin-bottom:5px; }
+  .coach-note p { font-size:12px; color:#778; line-height:1.6; }
+
+  @media(max-width:700px) {
+    .week-pills { grid-template-columns:repeat(3,1fr); }
+    .days-grid { grid-template-columns:1fr; }
+    .time-banner { grid-template-columns:1fr; }
+    header { flex-direction:column; align-items:flex-start; }
+    .header-right { text-align:left; }
+    .badge-row { justify-content:flex-start; }
+    .hyrox-amrap { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div>
+      <div class="gym-name"><span class="cfk">CrossFit</span> <span>Kralingen</span><br><span class="cycle">Cycle 2 — Strength &amp; Skill</span></div>
+      <div class="sub">// 6 Weken · Ma–Zo · Max 60 min per les</div>
+    </div>
+    <div class="header-right">
+      <div class="badge-row">
+        <span class="badge orange">Pull-up Progressie Di</span>
+        <span class="badge green">HYROX Vrijdag</span>
+        <span class="badge red">Hero WOD Zondag</span>
+      </div>
+      <p>6 Weken · Week 4 Deload · Week 6 Testweek</p>
+      <p>Ma Squat · Di Gymnastics · Wo Deadlift · Do Push/Pull</p>
+    </div>
+  </header>
+
+  <div class="time-banner">
+    <div class="tb-block"><div class="tb-min">15'</div><div class="tb-lbl">Warming-up</div><div class="tb-desc">Bewegingsspecifiek + mobiliteit</div></div>
+    <div class="tb-block"><div class="tb-min">20'</div><div class="tb-lbl">Strength / Skill</div><div class="tb-desc">Lifts of gymnastics skill progressie</div></div>
+    <div class="tb-block"><div class="tb-min">20'</div><div class="tb-lbl">WOD + Cooldown</div><div class="tb-desc">Metcon max 15 min · 5 min stretch</div></div>
+  </div>
+
+  <div class="philosophy">
+    <h3>// Programmeer Filosofie — Cycle 2</h3>
+    <p>Maandag is squatdag — de basis van kracht. Dinsdag gaat diep in op één gymnastics skill per week: we bouwen van hollow/arch → jumping pull-up → elastiek → strict → kipping → weighted. Woensdag is deadlift met accessoire. Donderdag push &amp; pull. Vrijdag is HYROX Strength: 4×4 minuten AMRAPs met machine cardio (sled, roeier, ski erg, assault bike) gecombineerd met barbell of KB movements — ideaal voor drukke vrijdagen met golven. Zaterdag wisselt: solo chipper, buiten WOD, buddy of team. Zondag is altijd een Hero WOD.</p>
+  </div>
+
+  <div class="day-legend">
+    <div class="dl-item"><div class="dl-dot" style="background:var(--orange)"></div> Maandag — Squat</div>
+    <div class="dl-item"><div class="dl-dot" style="background:var(--blue)"></div> Dinsdag — Gymnastics</div>
+    <div class="dl-item"><div class="dl-dot" style="background:var(--orange)"></div> Woensdag — Deadlift</div>
+    <div class="dl-item"><div class="dl-dot" style="background:var(--orange)"></div> Donderdag — Push &amp; Pull</div>
+    <div class="dl-item"><div class="dl-dot" style="background:var(--green)"></div> Vrijdag — HYROX 4×4 AMRAPs</div>
+    <div class="dl-item"><div class="dl-dot" style="background:#c8b84a)"></div> Zaterdag — Community WOD</div>
+    <div class="dl-item"><div class="dl-dot" style="background:var(--red)"></div> Zondag — Hero WOD</div>
+  </div>
+
+  <div class="week-pills">
+    <div class="wpill active" onclick="sw(1,this)"><span class="wn">1</span><span class="wl">Week</span><div class="wt">Baseline</div></div>
+    <div class="wpill" onclick="sw(2,this)"><span class="wn">2</span><span class="wl">Week</span><div class="wt">Volume</div></div>
+    <div class="wpill" onclick="sw(3,this)"><span class="wn">3</span><span class="wl">Week</span><div class="wt">Intensiteit</div></div>
+    <div class="wpill deload" onclick="sw(4,this)"><span class="wn">4</span><span class="wl">Week</span><div class="wt">Deload</div></div>
+    <div class="wpill" onclick="sw(5,this)"><span class="wn">5</span><span class="wl">Week</span><div class="wt">Piek</div></div>
+    <div class="wpill test" onclick="sw(6,this)"><span class="wn">6</span><span class="wl">Week</span><div class="wt">Test Week</div></div>
+  </div>
+
+<!-- ===== WEEK 1 ===== -->
+<div class="week-content visible" id="week1">
+  <div class="week-hdr"><h2>Week 1</h2><div class="wfocus">// Baseline — bewegingen leren kennen, benchmarks vaststellen</div></div>
+  <div class="days-grid">
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Maandag</span><span class="dtag strength">Back Squat</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">3 ronden: 10 air squat · 10 goblet squat opbouwend · 5 box squat · heup mob · couch stretch 60s/kant</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Back Squat</span><span class="lscheme">5×5 @ 65%</span></div>
+        <div class="lrow"><span class="lname">Goblet Squat (slow 3s)</span><span class="lscheme">4×8</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 10</div>
+          <div class="wod-name">Squat Kick-off</div>
+          <div class="wod-content">8 Back Squat (60/40kg)<br>10 Box Jumps (60/50cm)<br>10 Sit-ups<br>200m Run</div>
+          <div class="wod-note">Baseline WOD — noteer rondes voor vergelijking later.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card gymnastics">
+      <div class="day-hdr"><span class="day-name">Dinsdag</span><span class="dtag gymnastics">Gymnastics</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp gym">20' skill</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Schouder mob · dead hang 20s · lat stretch rig · 10 banded pull-apart · 10 scapular pull-up · hollow rocks</div></div>
+        <div class="slbl blue">// Gymnastics Skill — W1: Hollow &amp; Arch + Jumping Pull-up</div>
+        <div class="gym-block">
+          <div class="gb-name">Fundament aan de stang</div>
+          <div class="skill-row"><span class="skill-name">Hollow hold aan de stang</span><span class="skill-prog">4×15s</span></div>
+          <div class="skill-row"><span class="skill-name">Arch hold aan de stang</span><span class="skill-prog">4×15s</span></div>
+          <div class="skill-row"><span class="skill-name">Hollow → Arch swing</span><span class="skill-prog">4×8</span></div>
+          <div class="skill-row"><span class="skill-name">Scapular pull-up</span><span class="skill-prog">4×8</span></div>
+          <div class="skill-row"><span class="skill-name">Jumping pull-up (slow negatief)</span><span class="skill-prog">5×5</span></div>
+        </div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">3 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Pull Foundation</div>
+          <div class="wod-content">8 Ring Rows<br>10 KB Deadlift (24/16kg)<br>12 Cal Bike<br>10 Sit-ups</div>
+          <div class="wod-note">Licht en technisch. Schouderbladen actief houden.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Woensdag</span><span class="dtag strength">Deadlift + RDL</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Hip hinge drill met PVC · 10 KB RDL opbouwend · 5 deadlift opbouw · hamstring stretch · hip flexor</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Deadlift</span><span class="lscheme">5×4 @ 70%</span></div>
+        <div class="lrow"><span class="lname">Romanian Deadlift</span><span class="lscheme">4×8</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 12</div>
+          <div class="wod-name">Hinge &amp; Move</div>
+          <div class="wod-content">5 Deadlift (80/55kg)<br>10 KB Swings (24/16kg)<br>10 Box Jumps (60/50cm)<br>200m Run</div>
+          <div class="wod-note">Basis WOD — deadlift compound gecombineerd met cardio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Donderdag</span><span class="dtag strength">Push Press + Row</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Schouder mob · 10 push press opbouwend · 10 bent-over row opbouwend · banded pull-apart × 15 · wrist circles</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Push Press</span><span class="lscheme">5×5 @ 65%</span></div>
+        <div class="lrow"><span class="lname">Bent-over Row</span><span class="lscheme">4×8</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">5 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Push &amp; Pull</div>
+          <div class="wod-content">6 Push Press (52.5/37.5kg)<br>8 Ring Rows<br>10 KB Swings (24/16kg)<br>12 Sit-ups</div>
+          <div class="wod-note">Compound push/pull combo. Noteer tijd.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hyrox">
+      <div class="day-hdr"><span class="day-name">Vrijdag</span><span class="dtag hyrox">HYROX Strength</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hx">4×4' AMRAP</span><span class="tp wu">2' rust</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up (15 min)</div><div class="wu-txt">2 ronden: 200m lichte row · 10 leg swings · 10 arm circles · 10 inchworms · 1 min assault bike licht · sled bewegen zonder gewicht 25m</div></div>
+        <div class="slbl green">// 4 × 4 min AMRAP — 2 min rust tussen elk</div>
+        <div class="hyrox-block">
+          <div class="hyrox-cap">HYROX STRENGTH — Week 1</div>
+          <div class="hyrox-amrap">
+            <div class="amrap-block"><div class="amrap-label">AMRAP A</div><div class="amrap-content">6 Deadlift (80/55kg)<br>12 Cal Row</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP B</div><div class="amrap-content">8 KB Swing (24/16kg)<br>10 Cal Bike</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP C</div><div class="amrap-content">25m Sled Push<br>10 Burpee</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP D</div><div class="amrap-content">6 Push Press (52.5/37.5kg)<br>12 Cal Ski Erg</div></div>
+          </div>
+          <div class="hyrox-note">Score = rondes per AMRAP. Golven van 4: iedereen start bij een andere AMRAP. Na 4 min roteren. Zo kunnen 16 mensen tegelijk trainen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card saturday">
+      <div class="day-hdr"><span class="day-name">Zaterdag</span><span class="dtag sat">🌤 Buiten WOD</span></div>
+      <div class="day-body">
+        <div class="no-bb">⊘ Geen barbell</div>
+        <div class="trow"><span class="tp wu">15'</span><span class="tp wd">35' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">400m jog samen · dynamic flow · leg swings · arm circles · 10 air squat · 10 push-up</div></div>
+        <div class="slbl gold">// Solo Chipper — Buiten</div>
+        <div class="sat-block">
+          <div class="wod-cap" style="color:#c8b84a;border-color:#6a6010">VOOR TIJD — Solo · 35 min cap</div>
+          <div class="sat-name">DB Run Chipper</div>
+          <div class="wod-content" style="color:#888">400m Run<br>21 DB Thruster (22.5/15kg)<br>400m Run<br>15 DB Thruster<br>400m Run<br>9 DB Thruster<br>400m Run</div>
+          <div class="wod-note" style="color:var(--muted)">Schaal DB gewicht zodat thrusters ononderbroken gaan in set van 21.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hero">
+      <div class="day-hdr"><span class="day-name">Zondag</span><span class="dtag hero">Hero WOD — DT</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hero">20' Hero WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Barbell opbouw: 5×PVC · 3×deadlift · 3×hang power clean · 3×push jerk · 3 combo's licht</div></div>
+        <div class="slbl red">// Hero WOD</div>
+        <div class="hero-block">
+          <div class="hero-cap">5 RONDEN VOOR TIJD — 20 min cap</div>
+          <div class="hero-name">DT</div>
+          <div class="hero-content">12 Deadlifts<br>9 Hang Power Cleans<br>6 Push Jerks<br><br>M: 70kg · V: 47,5kg — één barbell, niet afleggen</div>
+          <div class="hero-note">Toegankelijke Hero WOD voor week 1. Barbell cycling focus — één stang, niet afleggen tussen bewegingen.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">// Coach Notitie — Week 1</div>
+    <p>Week 1 is bewust licht gehouden: alle bewegingen worden geïntroduceerd op 65-70%. Dinsdag focus op de <strong style="color:var(--white)">fundament van de pull-up</strong> — hollow en arch aan de stang. Niemand mag de kipping leren zonder eerst de juiste zwingbeweging te beheersen. Vrijdag: leg uit hoe de golfindeling werkt zodat iedereen weet wat hij bij welke AMRAP begint. DT op zondag is een perfecte introductie Hero WOD: barbell cycling op matig gewicht, duidelijke structuur.</p>
+  </div>
+</div>
+
+<!-- ===== WEEK 2 ===== -->
+<div class="week-content" id="week2">
+  <div class="week-hdr"><h2>Week 2</h2><div class="wfocus">// Volume — meer werk, zelfde techniek @ 70%</div></div>
+  <div class="days-grid">
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Maandag</span><span class="dtag strength">Back Squat + Lunge</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">3 ronden: 10 goblet squat · 10 alternating lunge · 5 back squat opbouwend · heup mob · ankle mob</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Back Squat</span><span class="lscheme">5×5 @ 70%</span></div>
+        <div class="lrow"><span class="lname">DB Alternating Lunge</span><span class="lscheme">4×10</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 14</div>
+          <div class="wod-name">Squat &amp; Move</div>
+          <div class="wod-content">6 Back Squat (65/45kg)<br>10 DB Lunge (2×15/10kg)<br>15 Cal Bike<br>10 Sit-ups<br>200m Run</div>
+          <div class="wod-note">Meer movements door elkaar — 5 elementen in één WOD.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card gymnastics">
+      <div class="day-hdr"><span class="day-name">Dinsdag</span><span class="dtag gymnastics">Gymnastics</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp gym">20' skill</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Hollow rocks × 10 · arch rocks × 10 · scapular pull-up × 8 · dead hang 20s · kipping swing × 10 · lat stretch</div></div>
+        <div class="slbl blue">// Gymnastics Skill — W2: Elastiek Pull-up + Negatieve Pull-up</div>
+        <div class="gym-block">
+          <div class="gb-name">Eerste weerstand opbouwen</div>
+          <div class="skill-row"><span class="skill-name">Kipping swing doorwerken</span><span class="skill-prog">4×10</span></div>
+          <div class="skill-row"><span class="skill-name">Elastiek pull-up (zwaar elastiek)</span><span class="skill-prog">5×5</span></div>
+          <div class="skill-row"><span class="skill-name">Negatieve pull-up (5s omlaag)</span><span class="skill-prog">5×3</span></div>
+          <div class="skill-row"><span class="skill-name">Jumping pull-up → negatief combo</span><span class="skill-prog">4×4</span></div>
+        </div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">4 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Pull Progressie</div>
+          <div class="wod-content">5 Pull-up / Jumping pull-up<br>10 DB Deadlift (2×22.5/15kg)<br>15 Cal Row<br>10 Push-ups</div>
+          <div class="wod-note">Pull-up eerste beweging als je fris bent.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Woensdag</span><span class="dtag strength">Deadlift + Good Morning</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Hip hinge drills · 5 good morning opbouwend · 5 deadlift opbouwend · hamstring stretch · hip flexor 60s/kant</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Deadlift</span><span class="lscheme">5×4 @ 75%</span></div>
+        <div class="lrow"><span class="lname">Good Morning (licht)</span><span class="lscheme">4×10</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">5 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Dead &amp; Drive</div>
+          <div class="wod-content">5 Deadlift (90/62.5kg)<br>10 KB Swings (24/16kg)<br>10 Box Jumps (60/50cm)<br>10 Push-ups<br>200m Run</div>
+          <div class="wod-note">5 movements — sla niets over. Noteer tijd.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Donderdag</span><span class="dtag strength">Push Press + Dip</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Schouder mob · push press opbouwend · ring/box dip opbouw · banded pull-apart × 15 · dip support hold 3×15s</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Push Press</span><span class="lscheme">5×5 @ 70%</span></div>
+        <div class="lrow"><span class="lname">Ring / Box Dip</span><span class="lscheme">4×8</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">EMOM 16</div>
+          <div class="wod-name">Press EMOM</div>
+          <div class="wod-content">Min 1: 7 Push Press (52.5/37.5kg)<br>Min 2: 8 Dips<br>Min 3: 12 KB Swings (24/16kg)<br>Min 4: 14 Sit-ups</div>
+          <div class="wod-note">4 rondes van de EMOM = 16 min totaal. Pace bewaken.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hyrox">
+      <div class="day-hdr"><span class="day-name">Vrijdag</span><span class="dtag hyrox">HYROX Strength</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hx">4×4' AMRAP</span><span class="tp wu">2' rust</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Zelfde als week 1. Leg golfsysteem opnieuw uit voor nieuwe leden.</div></div>
+        <div class="slbl green">// 4 × 4 min AMRAP — 2 min rust tussen elk</div>
+        <div class="hyrox-block">
+          <div class="hyrox-cap">HYROX STRENGTH — Week 2</div>
+          <div class="hyrox-amrap">
+            <div class="amrap-block"><div class="amrap-label">AMRAP A</div><div class="amrap-content">8 Front Squat (60/42.5kg)<br>15 Cal Row</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP B</div><div class="amrap-content">25m Sled Pull<br>12 KB Swing (24/16kg)</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP C</div><div class="amrap-content">10 Push Press (52.5/37.5kg)<br>10 Cal Ski Erg</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP D</div><div class="amrap-content">6 Deadlift (90/62.5kg)<br>12 Cal Bike<br>10 Burpee</div></div>
+          </div>
+          <div class="hyrox-note">Meer compound movements per AMRAP. D is de zwaarste — eerlijke verdeling door rotatie.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card saturday">
+      <div class="day-hdr"><span class="day-name">Zaterdag</span><span class="dtag sat">🤝 Buddy WOD</span></div>
+      <div class="day-body">
+        <div class="no-bb">⊘ Geen barbell</div>
+        <div class="trow"><span class="tp wu">15'</span><span class="tp wd">35' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Duo: 3 ronden · 10 synchro air squat · 5 push-up · 10 high knees · schouder + heup mob 2 min</div></div>
+        <div class="slbl gold">// Partner Run &amp; Work</div>
+        <div class="sat-block">
+          <div class="wod-cap" style="color:#c8b84a;border-color:#6a6010">VOOR TIJD — Koppels · 40 min cap</div>
+          <div class="sat-name">Partner Run &amp; Work</div>
+          <div class="wod-content" style="color:#888">5 Ronden samen:<br>400m Run samen<br>20 DB Thruster p.p. (22.5/15kg)<br>20 Box Jumps p.p. (60/50cm)<br>15 Burpees p.p.</div>
+          <div class="wod-note" style="color:var(--muted)">Run samen — rest split. Schaal zodat timecap vol gebruikt wordt.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hero">
+      <div class="day-hdr"><span class="day-name">Zondag</span><span class="dtag hero">Hero WOD — Loredo</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hero">35' Hero WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">400m jog · dynamic flow · leg swings × 10/kant · 10 air squat · 10 push-up · 10 lunge</div></div>
+        <div class="slbl red">// Hero WOD</div>
+        <div class="hero-block">
+          <div class="hero-cap">6 RONDEN VOOR TIJD — 45 min cap</div>
+          <div class="hero-name">Loredo</div>
+          <div class="hero-content">24 Air Squats<br>24 Push-ups<br>24 Walking Lunges<br>400m Run<br><br>Geen gewicht — pure bodyweight</div>
+          <div class="hero-note">Volume week = volume Hero WOD. Hoog herhalingsaantal. Mentale kracht testen. Gemiddeld 30–40 min.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">// Coach Notitie — Week 2</div>
+    <p>Dinsdag: kipping mag geïntroduceerd worden bij atleten die de hollow-arch swing beheersen. <strong style="color:var(--white)">Niemand kipping zonder stabiele basis.</strong> Vrijdag: het golfsysteem zorgt dat je 16+ mensen tegelijk kwijt kunt. Maak van tevoren een bordschema welke golven naar welke AMRAP gaan. Loredo op zondag is bewust bodyweight gehouden — volume week vraagt een hoge-herhaling Hero WOD zonder barbell overhead.</p>
+  </div>
+</div>
+
+<!-- ===== WEEK 3 ===== -->
+<div class="week-content" id="week3">
+  <div class="week-hdr"><h2>Week 3</h2><div class="wfocus">// Intensiteit — zwaarder laden @ 80-82%</div></div>
+  <div class="days-grid">
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Maandag</span><span class="dtag strength">Back Squat + Split Squat</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Opbouw naar werkgewicht: 5×50% · 3×65% · 2×75% · 1×82% · starten. Heup mob uitgebreid.</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Back Squat</span><span class="lscheme">5×3 @ 80%</span></div>
+        <div class="lrow"><span class="lname">Bulgarian Split Squat</span><span class="lscheme">4×8 per been</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">5 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Squat Strong</div>
+          <div class="wod-content">4 Back Squat zwaar (80/55kg)<br>8 Split Squat (2×15/10kg DB)<br>12 Cal Bike<br>10 Box Jumps<br>10 Sit-ups</div>
+          <div class="wod-note">Zware squat direct gevolgd door unilateraal werk.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card gymnastics">
+      <div class="day-hdr"><span class="day-name">Dinsdag</span><span class="dtag gymnastics">Gymnastics</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp gym">20' skill</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Kipping swings × 10 · 5 strict pull-up · hollow rocks · scapular pull-up × 8 · lat stretch rig · dead hang 30s</div></div>
+        <div class="slbl blue">// Gymnastics Skill — W3: Strict Pull-up + Weighted Intro</div>
+        <div class="gym-block">
+          <div class="gb-name">Kracht opbouwen</div>
+          <div class="skill-row"><span class="skill-name">Strict pull-up — max reps per set</span><span class="skill-prog">5×max</span></div>
+          <div class="skill-row"><span class="skill-name">Weighted pull-up intro (licht)</span><span class="skill-prog">4×3</span></div>
+          <div class="skill-row"><span class="skill-name">Negatieve pull-up (5s omlaag)</span><span class="skill-prog">5×3</span></div>
+          <div class="skill-row"><span class="skill-name">Ring row (voeten hoog)</span><span class="skill-prog">4×8</span></div>
+        </div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 14</div>
+          <div class="wod-name">Strict Strength</div>
+          <div class="wod-content">5 Pull-ups (strict / kipping / jumping)<br>8 DB Deadlift (2×22.5/15kg)<br>15 Cal Row<br>10 Push-ups<br>10 Sit-ups</div>
+          <div class="wod-note">5 movements — variatie in elke ronde.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Woensdag</span><span class="dtag strength">Deadlift + KB complex</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Hip hinge drills · 5 KB RDL opbouwend · 5 deadlift opbouwend naar werkgewicht · hamstring stretch</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Deadlift</span><span class="lscheme">5×3 @ 82%</span></div>
+        <div class="lrow"><span class="lname">KB Romanian Deadlift</span><span class="lscheme">4×8</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">4 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Heavy &amp; Move</div>
+          <div class="wod-content">4 Deadlift zwaar (100/70kg)<br>10 KB Swings (24/16kg)<br>10 Burpees<br>15 Cal Row<br>200m Run</div>
+          <div class="wod-note">Zwaar deadlift direct gevolgd door cardio — barbell cycling training.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Donderdag</span><span class="dtag strength">Push Press + Jerk intro</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">20' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Push press opbouwend · split jerk footwork drill · dip-drive techniek · schouder mob uitgebreid</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Push Press</span><span class="lscheme">5×3 @ 80%</span></div>
+        <div class="lrow"><span class="lname">Split Jerk (techniek intro)</span><span class="lscheme">4×4 @ licht</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">EMOM 15</div>
+          <div class="wod-name">Press EMOM Zwaar</div>
+          <div class="wod-content">Min 1: 4 Push Press (67.5/47.5kg)<br>Min 2: 6 Ring Dips<br>Min 3: 10 KB Swings (24/16kg)<br>Min 4: 12 Sit-ups<br>Min 5: 10 Box Jumps</div>
+          <div class="wod-note">3 rondes van de EMOM = 15 min totaal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hyrox">
+      <div class="day-hdr"><span class="day-name">Vrijdag</span><span class="dtag hyrox">HYROX Strength</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hx">4×4' AMRAP</span><span class="tp wu">2' rust</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Zelfde structuur als vorige weken. Gewichten worden zwaarder — check sled gewichten van tevoren.</div></div>
+        <div class="slbl green">// 4 × 4 min AMRAP — 2 min rust</div>
+        <div class="hyrox-block">
+          <div class="hyrox-cap">HYROX STRENGTH — Week 3</div>
+          <div class="hyrox-amrap">
+            <div class="amrap-block"><div class="amrap-label">AMRAP A</div><div class="amrap-content">5 Deadlift zwaar (102/72kg)<br>15 Cal Bike</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP B</div><div class="amrap-content">25m Sled Push (zwaar)<br>8 Push Press (67.5/47.5kg)</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP C</div><div class="amrap-content">10 Front Squat (60/42.5kg)<br>12 Cal Ski Erg</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP D</div><div class="amrap-content">8 KB Swing (32/24kg)<br>10 Burpees<br>200m Run</div></div>
+          </div>
+          <div class="hyrox-note">D bevat 3 movements — eerlijk door rotatie. Zware sled in B: zet gewichten klaar voor de les.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card saturday">
+      <div class="day-hdr"><span class="day-name">Zaterdag</span><span class="dtag sat">💪 Solo Chipper</span></div>
+      <div class="day-body">
+        <div class="no-bb">⊘ Geen barbell</div>
+        <div class="trow"><span class="tp wu">15'</span><span class="tp wd">35' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">400m jog · dynamic flow · 10 DB thruster licht · 10 DB deadlift · 5 inchworm</div></div>
+        <div class="slbl gold">// DB &amp; Run Chipper</div>
+        <div class="sat-block">
+          <div class="wod-cap" style="color:#c8b84a;border-color:#6a6010">VOOR TIJD — Solo · 40 min cap</div>
+          <div class="sat-name">DB &amp; Run Chipper</div>
+          <div class="wod-content" style="color:#888">800m Run<br>30 DB Thruster (22.5/15kg)<br>30 DB Deadlift (2×22.5/15kg)<br>400m Run<br>20 DB Thruster<br>20 DB Deadlift<br>400m Run<br>10 DB Thruster<br>10 DB Deadlift<br>800m Run</div>
+          <div class="wod-note" style="color:var(--muted)">Zwaarste zaterdag chipper. Schaal DB zodat sets van 30 haalbaar zijn in 2 sets.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hero">
+      <div class="day-hdr"><span class="day-name">Zondag</span><span class="dtag hero">Hero WOD — Ryan</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hero">30' Hero WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Kipping swings · ring support · dip opbouw · burpee techniek · schouder mob</div></div>
+        <div class="slbl red">// Hero WOD</div>
+        <div class="hero-block">
+          <div class="hero-cap">5 RONDEN VOOR TIJD — 35 min cap</div>
+          <div class="hero-name">Ryan</div>
+          <div class="hero-content">7 Muscle-ups<br>21 Burpees<br><br>Schaal: 14 Pull-ups + 14 Ring Dips</div>
+          <div class="hero-note">Intensiteitsweek met push press focus — Ryan test schouders op een andere manier. Gymnastics + hoog-intensieve cardio. Gemiddeld 20–30 min.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">// Coach Notitie — Week 3</div>
+    <p>Week 3 is de zwaarste week voor de deload. <strong style="color:var(--white)">Communiceer actief dat week 4 een deload is</strong> — dit helpt atleten om week 3 vol door te gaan. Dinsdag: bij atleten die al strict pull-ups kunnen, introduceer weighted pull-up met een klein gewichtsplaatje. Ryan op zondag: muscle-up schaal is C2B + ring dip, niet ring row. Als iemand dat ook niet kan: 14 jumping pull-up + 14 box dip.</p>
+  </div>
+</div>
+
+<!-- ===== WEEK 4 DELOAD ===== -->
+<div class="week-content" id="week4">
+  <div class="week-hdr"><h2 style="color:var(--yellow)">Week 4</h2><div class="wfocus">// Deload — herstel, mobiliteit, techniek verfijnen @ 55-60%</div></div>
+  <div class="days-grid">
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Maandag</span><span class="dtag deload">Squat Deload</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">15' strength</span><span class="tp wd">15' mob</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Front rack mob · pols stretch · hip 90/90 · couch stretch · t-spine foam roll 2 min · langzaam</div></div>
+        <div class="slbl orange">// Strength (licht)</div>
+        <div class="lrow"><span class="lname">Back Squat</span><span class="lscheme">4×5 @ 60% — diepte focus</span></div>
+        <div class="lrow"><span class="lname">Goblet Squat (slow 5s)</span><span class="lscheme">3×8 licht</span></div>
+        <div class="slbl gold">// WOD licht</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 10 — Easy pace</div>
+          <div class="wod-name">Active Recovery</div>
+          <div class="wod-content">6 Goblet Squat (licht)<br>8 Step-ups<br>10 Sit-ups<br>200m Run (rustig)</div>
+          <div class="wod-note">Conversational pace. Techniek bewust uitvoeren.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card gymnastics">
+      <div class="day-hdr"><span class="day-name">Dinsdag</span><span class="dtag gymnastics">Gymnastics Deload</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp gym">20' skill</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up (uitgebreid)</div><div class="wu-txt">5 min: schouder mob · lat stretch · wrist circles · dead hang 20s · kipping swings × 10 · rustig tempo</div></div>
+        <div class="slbl blue">// Gymnastics Deload — Techniek &amp; Kwaliteit</div>
+        <div class="gym-block">
+          <div class="gb-name">Licht maar precies</div>
+          <div class="skill-row"><span class="skill-name">Strict Pull-up (slow 3s omhoog)</span><span class="skill-prog">3×5</span></div>
+          <div class="skill-row"><span class="skill-name">Hollow hold + Arch hold</span><span class="skill-prog">3×20s elk</span></div>
+          <div class="skill-row"><span class="skill-name">Kipping swing (kwaliteit)</span><span class="skill-prog">3×10</span></div>
+          <div class="skill-row"><span class="skill-name">Ring row (voeten hoog, slow)</span><span class="skill-prog">3×8</span></div>
+          <div class="skill-row"><span class="skill-name">Scapular pull-up</span><span class="skill-prog">3×8</span></div>
+        </div>
+        <div class="slbl gold">// WOD (licht)</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 8 — Easy</div>
+          <div class="wod-name">Deload Flow</div>
+          <div class="wod-content">5 Strict pull-ups / ring rows<br>10 Push-ups<br>10 Hollow rocks<br>5 Ring dips / box dips</div>
+          <div class="wod-note">Geen druk. Conversational pace.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Woensdag</span><span class="dtag deload">Deadlift Deload</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">15' strength</span><span class="tp wd">15' mob</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Hip hinge drills PVC · langzame KB RDL · hamstring stretch · hip flexor 90s/kant · adductor mob</div></div>
+        <div class="slbl orange">// Strength (licht)</div>
+        <div class="lrow"><span class="lname">Deadlift</span><span class="lscheme">4×5 @ 60% — hip hinge focus</span></div>
+        <div class="lrow"><span class="lname">Good Morning (techniek)</span><span class="lscheme">3×10 licht</span></div>
+        <div class="slbl gold">// WOD licht</div>
+        <div class="wod-block">
+          <div class="wod-cap">3 RONDEN — Easy</div>
+          <div class="wod-name">Hip Hinge Flow</div>
+          <div class="wod-content">8 Deadlift licht<br>10 KB Swings licht<br>12 Cal Bike<br>10 Hollow rocks</div>
+          <div class="wod-note">Licht. Bewegingskwaliteit boven intensiteit.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Donderdag</span><span class="dtag deload">Push Deload</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">15' strength</span><span class="tp wd">15' open gym</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Schouder CARs · banded pull-apart × 20 · lat stretch · t-spine mob · licht push press × 10</div></div>
+        <div class="slbl orange">// Strength (licht)</div>
+        <div class="lrow"><span class="lname">Push Press</span><span class="lscheme">3×5 @ 55% — dip-drive focus</span></div>
+        <div class="lrow"><span class="lname">DB Press + DB Row superset</span><span class="lscheme">3×10 licht</span></div>
+        <div class="slbl gold">// Open Gym</div>
+        <div class="wod-block">
+          <div class="wod-name">20 min eigen keuze</div>
+          <div class="wod-content">Werk aan jouw zwakke punt:<br>Gymnastics · Cardio · Mobiliteit · Techniek</div>
+          <div class="wod-note">Coach geeft individuele feedback. Geen druk.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hyrox">
+      <div class="day-hdr"><span class="day-name">Vrijdag</span><span class="dtag hyrox">HYROX Licht</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hx">4×4' AMRAP</span><span class="tp wu">2' rust</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Zelfde structuur. Gewichten zijn significant lager — communiceer dit. Deload = kwaliteit, niet intensiteit.</div></div>
+        <div class="slbl green">// 4 × 4 min AMRAP — Deload versie</div>
+        <div class="hyrox-block">
+          <div class="hyrox-cap">HYROX LICHT — Week 4 Deload</div>
+          <div class="hyrox-amrap">
+            <div class="amrap-block"><div class="amrap-label">AMRAP A</div><div class="amrap-content">10 Cal Row (licht tempo)<br>10 Air Squat</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP B</div><div class="amrap-content">10 Cal Bike (licht tempo)<br>10 Push-ups</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP C</div><div class="amrap-content">25m Sled licht<br>10 Air Squat</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP D</div><div class="amrap-content">10 Cal Ski Erg<br>10 Push-ups<br>10 Sit-ups</div></div>
+          </div>
+          <div class="hyrox-note">Geen barbell. Lichte belasting. Doel: bewegen en herstellen, niet presteren.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card saturday">
+      <div class="day-hdr"><span class="day-name">Zaterdag</span><span class="dtag sat">🌤 Buiten WOD</span></div>
+      <div class="day-body">
+        <div class="no-bb">⊘ Geen barbell · Deload</div>
+        <div class="trow"><span class="tp wu">15'</span><span class="tp wd">30' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Rustige 400m jog samen · dynamic flow · geen tijdsdruk · sociaal</div></div>
+        <div class="slbl gold">// Easy Run &amp; Bodyweight</div>
+        <div class="sat-block">
+          <div class="wod-cap" style="color:#c8b84a;border-color:#6a6010">4 RONDEN — Luchtig tempo</div>
+          <div class="sat-name">Easy Run &amp; BW</div>
+          <div class="wod-content" style="color:#888">600m Run (rustig)<br>15 Push-ups<br>20 Air Squats<br>15 Sit-ups<br>10 Inchworms</div>
+          <div class="wod-note" style="color:var(--muted)">Deload zaterdag. Conversational pace. Muziek aan, lachen, bewegen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hero">
+      <div class="day-hdr"><span class="day-name">Zondag</span><span class="dtag hero">Hero WOD — JT</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hero">25' Hero WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">HSPU opbouw · dip support · ring dip techniek · schouder mob uitgebreid · banded pull-apart × 20</div></div>
+        <div class="slbl red">// Hero WOD</div>
+        <div class="hero-block">
+          <div class="hero-cap">21-15-9 VOOR TIJD — 30 min cap</div>
+          <div class="hero-name">JT</div>
+          <div class="hero-content">Handstand Push-ups<br>Ring Dips<br>Push-ups<br><br>Schaal HSPU: box HSPU of Z-press</div>
+          <div class="hero-note">Deload week = geen barbell Hero WOD. JT is puur gymnastics push — schouders op uithoudingsvermogen. Gemiddeld 15–25 min.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">// Coach Notitie — Week 4 (Deload)</div>
+    <p>Deload betekent <strong style="color:var(--white)">niet stoppen</strong> — het betekent 55-60% van het gewicht, zelfde bewegingspatronen. Atleten die dit missen voelen zich na week 5 overtraind. Vrijdag is bewust barbell-vrij gehouden in de AMRAPs. JT op zondag is een slimme keuze: schouder push-werk zonder axiale belasting (deadlift, squat) — past perfect bij de deload filosofie.</p>
+  </div>
+</div>
+
+<!-- ===== WEEK 5 ===== -->
+<div class="week-content" id="week5">
+  <div class="week-hdr"><h2>Week 5</h2><div class="wfocus">// Piek — near-max sets @ 85-87%</div></div>
+  <div class="days-grid">
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Maandag</span><span class="dtag strength">Back Squat Zwaar</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">22' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Uitgebreide opbouw: 5×50% · 3×65% · 2×75% · 1×82% · 1×87% · starten. Heup mob 5 min.</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Back Squat</span><span class="lscheme">3×3 @ 87%</span></div>
+        <div class="lrow"><span class="lname">Paused Back Squat (3s)</span><span class="lscheme">3×3 @ 70%</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 15</div>
+          <div class="wod-name">Peak Squat</div>
+          <div class="wod-content">5 Back Squat (75/52.5kg)<br>8 DB Lunge (2×15/10kg)<br>12 Sit-ups<br>15 Cal Row<br>10 Box Jumps</div>
+          <div class="wod-note">5 movements — variatie door de hele AMRAP.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card gymnastics">
+      <div class="day-hdr"><span class="day-name">Dinsdag</span><span class="dtag gymnastics">Gymnastics</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp gym">20' skill</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Kipping swings · C2B progressie · dead hang 30s · strict pull-up × 5 · weighted pull-up opbouw</div></div>
+        <div class="slbl blue">// Gymnastics Skill — W5: Kipping Volume + Weighted</div>
+        <div class="gym-block">
+          <div class="gb-name">Volume en kracht combineren</div>
+          <div class="skill-row"><span class="skill-name">Kipping pull-up sets</span><span class="skill-prog">5×8-12</span></div>
+          <div class="skill-row"><span class="skill-name">Strict weighted pull-up</span><span class="skill-prog">5×3-5</span></div>
+          <div class="skill-row"><span class="skill-name">Touch-and-go strict</span><span class="skill-prog">10×3</span></div>
+        </div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">CHIPPER VOOR TIJD</div>
+          <div class="wod-name">Pull-up Peak</div>
+          <div class="wod-content">50 Cal Bike<br>40 Pull-ups (kipping / strict)<br>30 DB Deadlift (2×22.5/15kg)<br>20 Box Jumps<br>10 Burpees</div>
+          <div class="wod-note">Zwaarste gymnastic WOD van de cycle — piekweek chipper.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Woensdag</span><span class="dtag strength">Deadlift Zwaar</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">22' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Uitgebreide opbouw: 5×50% · 3×65% · 2×75% · 1×82% · 1×87% · starten. Hip hinge drill.</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Deadlift</span><span class="lscheme">3×3 @ 87%</span></div>
+        <div class="lrow"><span class="lname">Sumo Deadlift</span><span class="lscheme">3×5 @ 70%</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">5 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Dead Peak</div>
+          <div class="wod-content">4 Deadlift zwaar (105/75kg)<br>10 Burpees<br>12 KB Swings (32/24kg)<br>15 Cal Bike<br>200m Run</div>
+          <div class="wod-note">Zwaarste deadlift WOD — 5 movements, zware KB swing.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Donderdag</span><span class="dtag strength">Push Press + Split Jerk</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">22' strength</span><span class="tp wd">10' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Push press opbouw · split jerk opbouw naar werkgewicht · schouder mob uitgebreid · jerk footwork drill</div></div>
+        <div class="slbl orange">// Strength</div>
+        <div class="lrow"><span class="lname">Push Press</span><span class="lscheme">3×3 @ 87%</span></div>
+        <div class="lrow"><span class="lname">Split Jerk</span><span class="lscheme">5×3 @ 75%</span></div>
+        <div class="slbl gold">// WOD</div>
+        <div class="wod-block">
+          <div class="wod-cap">4 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Jerk &amp; Grind</div>
+          <div class="wod-content">5 Push Press (75/52.5kg)<br>5 Split Jerk (75/52.5kg)<br>8 Ring Dips<br>10 KB Swings (24/16kg)<br>10 Box Jumps<br>200m Run</div>
+          <div class="wod-note">6 movements — zwaarste donderdag van de cycle.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hyrox">
+      <div class="day-hdr"><span class="day-name">Vrijdag</span><span class="dtag hyrox">HYROX Zwaar</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hx">4×4' AMRAP</span><span class="tp wu">2' rust</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Zware sled gewichten van tevoren instellen. Uitgebreide warming-up — barbell opbouw in AMRAPs.</div></div>
+        <div class="slbl green">// 4 × 4 min AMRAP — Zwaar</div>
+        <div class="hyrox-block">
+          <div class="hyrox-cap">HYROX ZWAAR — Week 5 Piek</div>
+          <div class="hyrox-amrap">
+            <div class="amrap-block"><div class="amrap-label">AMRAP A</div><div class="amrap-content">5 Deadlift (105/75kg)<br>20 Cal Row</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP B</div><div class="amrap-content">25m Sled Push (zwaar)<br>25m Sled Pull</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP C</div><div class="amrap-content">8 Front Squat (72.5/52.5kg)<br>15 Cal Ski Erg</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP D</div><div class="amrap-content">10 Push Press (72.5/52.5kg)<br>15 Cal Bike<br>10 Burpees</div></div>
+          </div>
+          <div class="hyrox-note">Zwaarste vrijdag van de cycle. B heeft push + pull sled — eerlijk zware AMRAP voor iedereen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card saturday">
+      <div class="day-hdr"><span class="day-name">Zaterdag</span><span class="dtag sat">👥 Team WOD</span></div>
+      <div class="day-body">
+        <div class="no-bb">⊘ Geen barbell</div>
+        <div class="trow"><span class="tp wu">15'</span><span class="tp wd">32' WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Teams indelen: 3 groepen van 4. Ieder team naar eigen sled. Dynamic flow samen.</div></div>
+        <div class="slbl gold">// Run &amp; Gun Teams</div>
+        <div class="sat-block">
+          <div class="wod-cap" style="color:#c8b84a;border-color:#6a6010">AMRAP 32 — Teams van 4 relay</div>
+          <div class="sat-name">Run &amp; Gun</div>
+          <div class="wod-content" style="color:#888">400m Run samen<br>15 DB Thruster p.p. (22.5/15kg)<br>15 Box Jumps p.p. (60/50cm)<br>10 Burpees p.p.<br>25m Sled Push p.p.</div>
+          <div class="wod-note" style="color:var(--muted)">Relay: één persoon tegelijk per station. Run is samen. Meeste rondes wint.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hero">
+      <div class="day-hdr"><span class="day-name">Zondag</span><span class="dtag hero">Hero WOD — Badger</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hero">50' Hero WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Squat clean opbouw: PVC → 50% → 60% → 65% · pull-up warming-up · mentale prep: 3 lange ronden</div></div>
+        <div class="slbl red">// Hero WOD</div>
+        <div class="hero-block">
+          <div class="hero-cap">3 RONDEN VOOR TIJD — 60 min cap</div>
+          <div class="hero-name">Badger</div>
+          <div class="hero-content">30 Squat Cleans<br>30 Pull-ups<br>800m Run<br><br>M: 42,5kg · V: 30kg<br>Schaal pull-up: elastiek of ring row</div>
+          <div class="hero-note">Zwaarste Hero WOD van de cycle. Past perfect in piekweek. Mentale kracht testen: 3 lange ronden. Gemiddeld 40–55 min.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">// Coach Notitie — Week 5 (Piek)</div>
+    <p>Week 5 is de zwaarste trainingsweek. <strong style="color:var(--white)">Communiceer dat week 6 een testweek is</strong> — dit motiveert atleten om week 5 volledig door te gaan. Badger op zondag: squat clean op 42,5/30kg is matig gewicht maar hoog volume — barbell cycling staat centraal. Atleten die squat clean niet beheersen schalen naar power clean. De 800m run geeft herstel tussen de sets.</p>
+  </div>
+</div>
+
+<!-- ===== WEEK 6 TEST ===== -->
+<div class="week-content" id="week6">
+  <div class="week-hdr"><h2 style="color:var(--green)">Week 6</h2><div class="wfocus">// Test Week — 1RM's, PR's en community finale</div></div>
+  <div class="days-grid">
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Maandag</span><span class="dtag test">Back Squat 1RM</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">28' TEST</span><span class="tp wd">8' retest</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up + Opbouw</div><div class="wu-txt">5×PVC · 5×50% · 3×65% · 2×75% · 1×85% · 1×92% · PR poging. Neem de tijd.</div></div>
+        <div class="slbl green">// TEST</div>
+        <div class="lrow"><span class="lname">Back Squat — 1RM PR</span><span class="lscheme">Ramp to max</span></div>
+        <div class="slbl gold">// Benchmark Retest</div>
+        <div class="wod-block">
+          <div class="wod-cap">AMRAP 10 (zelfde als W1 maandag)</div>
+          <div class="wod-name">Squat Kick-off Retest</div>
+          <div class="wod-content">8 Back Squat (60/40kg)<br>10 Box Jumps (60/50cm)<br>10 Sit-ups<br>200m Run</div>
+          <div class="wod-note">Vergelijk rondes met week 1 — meer rondes = progressie.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card gymnastics">
+      <div class="day-hdr"><span class="day-name">Dinsdag</span><span class="dtag test">Pull-up Max Test</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp gym">25' TEST</span><span class="tp wd">8' retest</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Schouder mob · kipping swings × 10 · 5 pull-up opbouwend · dead hang 30s · ready</div></div>
+        <div class="slbl blue">// TEST — Vergelijk met Week 1</div>
+        <div class="gym-block">
+          <div class="gb-name">6 Weken Progressie</div>
+          <div class="skill-row"><span class="skill-name">Max Strict Pull-ups (1 set)</span><span class="skill-prog">Test</span></div>
+          <div class="skill-row"><span class="skill-name">Max Kipping Pull-ups (1 set)</span><span class="skill-prog">Test</span></div>
+          <div class="skill-row"><span class="skill-name">Noteer verschil met week 1</span><span class="skill-prog">PR?</span></div>
+        </div>
+        <div class="slbl gold">// Benchmark Retest</div>
+        <div class="wod-block">
+          <div class="wod-cap">3 RONDEN VOOR TIJD</div>
+          <div class="wod-name">Pull Foundation Retest</div>
+          <div class="wod-content">10 Pull-ups (kipping / strict)<br>15 Push-ups<br>20 Air Squats</div>
+          <div class="wod-note">Vergelijk met week 1 tijd. Sneller = bewijs van 6 weken werk.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Woensdag</span><span class="dtag test">Deadlift 1RM</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">28' TEST</span><span class="tp wd">8' retest</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up + Opbouw</div><div class="wu-txt">5×50% · 3×65% · 2×75% · 1×85% · 1×92% · PR poging. Hip hinge mob uitgebreid.</div></div>
+        <div class="slbl green">// TEST</div>
+        <div class="lrow"><span class="lname">Deadlift — 1RM PR</span><span class="lscheme">Ramp to max</span></div>
+        <div class="slbl gold">// Benchmark Retest</div>
+        <div class="wod-block">
+          <div class="wod-cap">21-15-9 VOOR TIJD</div>
+          <div class="wod-name">Hinge Retest</div>
+          <div class="wod-content">Deadlift (80/55kg)<br>Box Jumps (60/50cm)<br>Burpees</div>
+          <div class="wod-note">Vergelijk met week 1 WOD tijd.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-hdr"><span class="day-name">Donderdag</span><span class="dtag test">Push Press 1RM</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp str">28' TEST</span><span class="tp wd">8' retest</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up + Opbouw</div><div class="wu-txt">Push press opbouw: 7 sets. Schouder mob uitgebreid. Bar path en lockout focus.</div></div>
+        <div class="slbl green">// TEST</div>
+        <div class="lrow"><span class="lname">Push Press — 1RM PR</span><span class="lscheme">Ramp to max</span></div>
+        <div class="slbl gold">// Benchmark Retest</div>
+        <div class="wod-block">
+          <div class="wod-cap">EMOM 10</div>
+          <div class="wod-name">Press Retest</div>
+          <div class="wod-content">3 Push Press zwaar (80/55kg)<br>5 Ring Dips<br>7 KB Swings (24/16kg)</div>
+          <div class="wod-note">Vergelijk gevoel met week 1 donderdag WOD.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hyrox">
+      <div class="day-hdr"><span class="day-name">Vrijdag</span><span class="dtag hyrox">HYROX Max Effort</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hx">4×4' MAX</span><span class="tp wu">2' rust</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">Uitgebreide opbouw. Testweek = max effort op elke AMRAP. Score bijhouden en vergelijken met week 1.</div></div>
+        <div class="slbl green">// 4 × 4 min AMRAP — MAX EFFORT TEST</div>
+        <div class="hyrox-block">
+          <div class="hyrox-cap">HYROX MAX — Week 6 Test</div>
+          <div class="hyrox-amrap">
+            <div class="amrap-block"><div class="amrap-label">AMRAP A — Max Cal</div><div class="amrap-content">Max Cal Row<br>(vergelijk met W1)</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP B — Max Cal</div><div class="amrap-content">Max Cal Bike<br>(vergelijk met W1)</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP C — Max Afstand</div><div class="amrap-content">Max afstand Sled Push<br>(zelfde gewicht als W1)</div></div>
+            <div class="amrap-block"><div class="amrap-label">AMRAP D — Max Cal+Burpee</div><div class="amrap-content">Max Cal Ski Erg<br>Max Burpees resterende tijd</div></div>
+          </div>
+          <div class="hyrox-note">Vergelijk scores met week 1. Meer cals / meer afstand = 6 weken HYROX progressie bewezen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card saturday">
+      <div class="day-hdr"><span class="day-name">Zaterdag</span><span class="dtag sat">🏆 Community Finale</span></div>
+      <div class="day-body">
+        <div class="no-bb">⊘ Geen barbell · Buiten</div>
+        <div class="trow"><span class="tp wu">15'</span><span class="tp wd">40' FINALE</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up — Feestelijk</div><div class="wu-txt">Atleten leiden de warm-up. Muziek aan. 6 weken werk afsluiten. Iedereen present.</div></div>
+        <div class="slbl gold">// CFK Cycle 2 Finale — Buiten</div>
+        <div class="sat-block">
+          <div class="wod-cap" style="color:#c8b84a;border-color:#6a6010">VOOR TIJD — Iedereen samen · 45 min cap</div>
+          <div class="sat-name">CFK Cycle 2 Chipper 🏆</div>
+          <div class="wod-content" style="color:#888">800m Run<br>40 DB Thruster (22.5/15kg)<br>30 Box Jumps (60/50cm)<br>20 Pull-ups<br>800m Run<br>30 KB Swings (24/16kg)<br>20 Burpees<br>10× 25m Sled Push (team)<br>400m Run Finish</div>
+          <div class="wod-note" style="color:var(--muted)">Iedereen finisht. Geen tijdsdruk — vieren. Sled push is team: 10 keer 25m door iedereen samen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card hero">
+      <div class="day-hdr"><span class="day-name">Zondag</span><span class="dtag hero">Hero WOD — Nutts</span></div>
+      <div class="day-body">
+        <div class="trow"><span class="tp wu">15'</span><span class="tp hero">55' Hero WOD</span></div>
+        <div class="wu-block"><div class="wu-lbl">// Warm-up</div><div class="wu-txt">HSPU opbouw · deadlift opbouw naar werkgewicht · DU warming-up · box jump · mentale prep: 10 lange ronden</div></div>
+        <div class="slbl red">// Hero WOD</div>
+        <div class="hero-block">
+          <div class="hero-cap">10 RONDEN VOOR TIJD — 65 min cap</div>
+          <div class="hero-name">Nutts</div>
+          <div class="hero-content">10 Handstand Push-ups<br>15 Deadlifts<br>25 Box Jumps<br>50 Double-unders<br>100m Run<br><br>M: 125kg deadlift · V: 85kg deadlift<br>Schaal HSPU: box HSPU · Schaal DU: 100 singles</div>
+          <div class="hero-note">Ultieme afsluiter van Cycle 2: gymnastics + deadlift + explosiviteit + cardio. Alles komt samen. Gemiddeld 45–60 min.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">// Coach Notitie — Week 6 (Test Week)</div>
+    <p><strong style="color:var(--white)">Documenteer alles:</strong> back squat 1RM, deadlift 1RM, push press 1RM, max strict pull-up, max kipping pull-up, alle WOD-tijden versus week 1 baselines, HYROX AMRAP scores versus week 1. De community finale op zaterdag is geen race — het is een viering van 6 weken werk. Zorg voor muziek, eventueel buiten en een cool-down met de groep. Nutts op zondag combineert alles: gymnastics, compound kracht, explosiviteit en cardio. Perfecte afsluiting.</p>
+  </div>
+</div>
+
+</div>
+<script>
+  function sw(n, el) {
+    document.querySelectorAll('.week-content').forEach(w => w.classList.remove('visible'));
+    document.querySelectorAll('.wpill').forEach(p => p.classList.remove('active'));
+    document.getElementById('week' + n).classList.add('visible');
+    el.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.week-pills').offsetTop - 20, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
